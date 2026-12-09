@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Putri Arunika dan Pangeran Elang: Misi Menyelamatkan Kerajaan Bunga dari Sampah</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka untuk judul fantasi ceria & Inter untuk narasi nyaman dibaca -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            royalPink: '#F472B6',
+            royalBlue: '#2563EB',
+            royalGold: '#F59E0B',
+            meadowGreen: '#10B981',
+            parchment: '#FFFDF7',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Animasi halus untuk elemen ilustrasi dan transisi halaman */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes sparklePulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+    .animate-sparkle {
+      animation: sparklePulse 2.8s ease-in-out infinite;
+    }
+    .page-animate {
+      animation: pageEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    /* Custom scrollbar halus */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-rose-50 via-sky-50 to-emerald-50 text-slate-800 font-sans antialiased selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- Container Utama Aplikasi Storybook -->
+  <div id="app" class="min-h-screen flex flex-col justify-between px-3 py-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
+
+    <!-- Header / Bilah Atas -->
+    <header class="w-full bg-white/85 backdrop-blur-md border border-pink-100 rounded-3xl shadow-sm px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-500 via-rose-400 to-amber-300 flex items-center justify-center text-white shadow-md shrink-0">
+          <!-- Ikon Mahkota & Daun -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M5 18h14v2H5v-2zm0-2l-2-9 5.5 4L12 5l3.5 6L21 7l-2 9H5z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-pink-600">
+            Storybook Edukasi Lingkungan • SMP (12–15 Tahun)
+          </p>
+          <h1 class="font-display text-base sm:text-xl font-bold text-slate-900 truncate">
+            Putri Arunika &amp; Pangeran Elang
+          </h1>
+        </div>
+      </div>
+
+      <!-- Kontrol Cepat: Indikator Halaman & Tombol Daftar Halaman -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span id="pageBadge" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-pink-100 to-sky-100 text-slate-800 border border-pink-200/70">
+          Halaman 1 / 12
+        </span>
+        <button
+          id="tocBtn"
+          type="button"
+          class="p-2.5 sm:px-3.5 sm:py-2 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shadow-sm"
+          aria-label="Buka Daftar Halaman"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <span class="hidden sm:inline">Daftar Isi</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Progress Bar Membaca -->
+    <div class="w-full my-3">
+      <div class="w-full h-2.5 bg-white/80 rounded-full overflow-hidden border border-slate-200/80 shadow-inner">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-pink-500 via-amber-400 to-emerald-500 rounded-full transition-all duration-500" style="width: 8.33%;"></div>
+      </div>
+    </div>
+
+    <!-- Area Utama Buku Cerita (Swipeable di layar sentuh) -->
+    <main id="bookStage" class="flex-1 flex items-center justify-center my-1">
+      <article id="storyCard" class="w-full bg-parchment rounded-[2rem] shadow-xl shadow-slate-900/5 border border-amber-100/90 overflow-hidden page-animate">
+        <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[540px] lg:min-h-[580px]">
+
+          <!-- Kolom Kiri: Ilustrasi 3D Fairytale Storybook Dominan -->
+          <div id="illustrationPane" class="lg:col-span-7 relative flex flex-col justify-between p-4 sm:p-6 bg-gradient-to-b from-sky-100 via-rose-50 to-emerald-100 select-none overflow-hidden">
+            <!-- Label Suasana / Mood Ilustrasi -->
+            <div class="relative z-20 flex items-center justify-between gap-2">
+              <span id="sceneTag" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/90 text-slate-800 shadow-sm backdrop-blur-sm">
+                ✨ Istana Kerajaan Bunga
+              </span>
+              <span id="pageNumberPill" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-900/75 text-white backdrop-blur-sm">
+                HALAMAN 01
+              </span>
+            </div>
+
+            <!-- Kanvas Ilustrasi SVG 3D Fairytale -->
+            <div id="illustrationContainer" class="relative z-10 w-full flex-1 flex items-center justify-center my-2">
+              <!-- SVG diinjeksi secara dinamis oleh JavaScript -->
+            </div>
+
+            <!-- Keterangan Singkat Tokoh & Elemen Visual -->
+            <div id="captionBar" class="relative z-20 bg-white/85 backdrop-blur-md border border-white rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-slate-700 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span>
+                <span><strong>Putri Arunika</strong> (Gaun Merah Muda &amp; Mahkota)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                <span><strong>Pangeran Elang</strong> (Busana Biru &amp; Emas)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Judul Halaman, Narasi, Dialog & Refleksi -->
+          <div class="lg:col-span-5 p-5 sm:p-7 lg:p-8 flex flex-col justify-between bg-gradient-to-b from-white to-amber-50/40 border-t lg:border-t-0 lg:border-l border-amber-100">
+            <div class="space-y-4">
+              <div>
+                <p id="chapterSubtitle" class="text-xs font-bold uppercase tracking-widest text-amber-600 mb-1">
+                  BAB I • SAMPUL KERAJAAN
+                </p>
+                <h2 id="storyTitle" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 leading-tight">
+                  Judul Halaman
+                </h2>
+              </div>
+
+              <!-- Narasi Cerita -->
+              <div id="storyNarration" class="text-slate-700 text-sm sm:text-[15.5px] leading-relaxed space-y-3">
+                <!-- Paragraf narasi -->
+              </div>
+
+              <!-- Kotak Dialog Tokoh -->
+              <div id="dialogueBox" class="rounded-2xl bg-gradient-to-r from-pink-50/90 via-white to-sky-50/90 border-l-4 border-pink-400 p-4 shadow-sm">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span id="dialogueSpeakerIcon" class="text-base">💬</span>
+                  <span id="dialogueSpeaker" class="font-display font-semibold text-sm text-slate-900">
+                    Dialog Tokoh
+                  </span>
+                </div>
+                <p id="dialogueText" class="text-sm text-slate-700 italic leading-relaxed">
+                  "..."
+                </p>
+              </div>
+
+              <!-- Kotak Pesan Moral Khusus (muncul pada halaman tertentu & utama di Hal. 12) -->
+              <div id="moralBox" class="hidden rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 p-4 shadow-sm">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1">
+                  🌿 Pesan Moral Utama
+                </p>
+                <p id="moralText" class="font-display font-semibold text-sm sm:text-base text-emerald-950 leading-snug">
+                </p>
+              </div>
+            </div>
+
+            <!-- Catatan Nilai Karakter di Bagian Bawah Panel Teks -->
+            <div class="mt-6 pt-4 border-t border-slate-200/70 flex items-center justify-between gap-3 text-xs text-slate-500">
+              <span id="characterTrait" class="inline-flex items-center gap-1.5 font-medium text-slate-600">
+                <span class="text-amber-500">★</span> Nilai Karakter: Cinta Lingkungan &amp; Tanggung Jawab
+              </span>
+              <span class="hidden sm:inline text-slate-400">Geser atau pakai tombol panah</span>
+            </div>
+          </div>
+
+        </div>
+      </article>
+    </main>
+
+    <!-- Navigasi Bawah: Tombol Sebelumnya, Titik Halaman, Tombol Berikutnya -->
+    <footer class="w-full mt-4 bg-white/90 backdrop-blur-md border border-slate-200/80 rounded-3xl shadow-sm px-4 py-3 sm:px-6 flex items-center justify-between gap-3">
+      <button
+        id="prevBtn"
+        type="button"
+        class="px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none active:scale-95 text-slate-800 font-semibold text-xs sm:text-sm transition flex items-center gap-2"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
+        <span>Sebelumnya</span>
+      </button>
+
+      <!-- Indikator Titik / Mini Dots (Desktop & Tablet) -->
+      <div id="dotIndicators" class="hidden md:flex items-center justify-center gap-1.5 flex-wrap max-w-md" aria-label="Navigasi Cepat Halaman">
+        <!-- Diisi oleh JS -->
+      </div>
+
+      <button
+        id="nextBtn"
+        type="button"
+        class="px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 disabled:opacity-40 disabled:pointer-events-none active:scale-95 text-white font-semibold text-xs sm:text-sm shadow-md shadow-pink-500/20 transition flex items-center gap-2"
+      >
+        <span id="nextBtnLabel">Halaman Berikutnya</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Modal Daftar 12 Halaman -->
+  <div id="tocModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-pink-100 overflow-hidden">
+      <div class="px-6 py-4 bg-gradient-to-r from-pink-50 via-white to-sky-50 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900">Daftar 12 Halaman Storybook</h3>
+          <p class="text-xs text-slate-500">Pilih halaman mana pun untuk langsung melompat ke bagian cerita</p>
+        </div>
+        <button id="closeTocBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 text-slate-600 transition" aria-label="Tutup Daftar Halaman">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="tocList" class="p-4 sm:p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Diisi oleh JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA 12 HALAMAN STORYBOOK
+    // Judul, Narasi (~80-120 kata per halaman), Dialog, Nilai Karakter, dan Tema Visual
+    // =========================================================================
+    const STORY_PAGES = [
+      {
+        page: 1,
+        chapter: "HALAMAN 1 • SAMPUL",
+        title: "Putri Arunika dan Pangeran Elang: Misi Menyelamatkan Kerajaan Bunga dari Sampah",
+        sceneTag: "✨ Istana Megah Kerajaan Bunga",
+        theme: "paradise",
+        characterTrait: "Kepemimpinan Muda, Peduli Alam & Semangat Petualangan",
+        narration: [
+          "Di balik perbukitan hijau yang berkilau diterpa cahaya pagi, berdiri megah Istana Kerajaan Bunga yang dikelilingi hamparan mawar, melati, dan bunga matahari raksasa. Di sanalah Putri Arunika yang anggun dan berhati lembut tinggal, bersama sahabat sekaligus pelindung setianya, Pangeran Elang yang gagah dan bijaksana.",
+          "Keindahan negeri ini bukan sekadar dongeng biasa, melainkan warisan alam yang harus dijaga dengan penuh tanggung jawab. Ketika ancaman sampah mulai mengusik kedamaian, Putri Arunika dan Pangeran Elang melangkah bersama di depan gerbang istana. Mereka siap memulai petualangan besar demi menyelamatkan kelestarian Kerajaan Bunga."
+        ],
+        speaker: "Putri Arunika & Pangeran Elang",
+        speakerIcon: "👑",
+        dialogue: "“Keindahan Kerajaan Bunga adalah rumah kita bersama. Mari kita jaga kelestariannya dengan keberanian dan kepedulian nyata!”",
+        moral: null
+      },
+      {
+        page: 2,
+        chapter: "HALAMAN 2 • KERAJAAN YANG INDAH",
+        title: "Kerajaan Bunga yang Asri dan Penuh Kehidupan",
+        sceneTag: "🌸 Taman Mekar & Sungai Jernih",
+        theme: "paradise",
+        characterTrait: "Rasa Syukur & Harmoni dengan Alam",
+        narration: [
+          "Dahulu kala, Kerajaan Bunga dikenal sebagai negeri paling asri di penjuru cakrawala. Sungai jernih mengalir tenang membelah lembah, memantulkan birunya langit dan memelihara ikan-ikan perak yang menari riang. Pepohonan rimbun menaungi jalan setapak yang dipenuhi aroma harum bunga bermekaran.",
+          "Para penduduk hidup rukun dan bahagia. Anak-anak berlarian di padang rumput hijau, sementara burung-burung bernyanyi merdu menyambut pagi. Setiap warga menghormati alam karena menyadari bahwa air yang bersih, udara yang segar, dan taman yang indah merupakan anugerah berharga yang menopang kehidupan sehari-hari mereka."
+        ],
+        speaker: "Putri Arunika",
+        speakerIcon: "🌷",
+        dialogue: "“Lihatlah betapa damainya sungai dan taman kita, Pangeran Elang. Selama kita menjaga alam, alam pun akan membalas dengan kebaikan.”",
+        moral: null
+      },
+      {
+        page: 3,
+        chapter: "HALAMAN 3 • MASALAH MULAI MUNCUL",
+        title: "Ketika Sampah Mulai Mengotori Negeri",
+        sceneTag: "🛍️ Jalan & Sungai Tercemar Plastik",
+        theme: "polluted",
+        characterTrait: "Kesadaran Kritis terhadap Dampak Kebiasaan",
+        narration: [
+          "Namun, seiring bertambahnya keramaian kota, kebiasaan baru yang kurang bijak perlahan muncul. Banyak warga terbiasa menggunakan kemasan sekali pakai lalu membuangnya begitu saja ke semak taman, selokan, dan tepi sungai. Awalnya hanya satu dua bungkus plastik, tetapi lama-kelamaan menumpuk menjadi pemandangan yang meresahkan.",
+          "Air sungai yang dulu bening kini tampak keruh dan tersangkut botol serta kantong plastik. Di beberapa sudut jalan, sampah berserakan menimbulkan bau kurang sedap dan membuat udara terasa tidak nyaman. Keindahan Kerajaan Bunga mulai memudar akibat kelalaian kecil yang dilakukan berulang kali."
+        ],
+        speaker: "Pangeran Elang",
+        speakerIcon: "⚔️",
+        dialogue: "“Jika tumpukan plastik ini terus dibiarkan, aliran sungai akan tersumbat dan lingkungan kita akan kehilangan kesegarannya.”",
+        moral: null
+      },
+      {
+        page: 4,
+        chapter: "HALAMAN 4 • KESEDIHAN PUTRI ARUNIKA",
+        title: "Air Mata dan Tekad Putri Arunika",
+        sceneTag: "💧 Taman Layu & Sungai Keruh",
+        theme: "polluted",
+        characterTrait: "Empati, Kepekaan & Tanggung Jawab",
+        narration: [
+          "Suatu senja, Putri Arunika berjalan menyusuri taman kesayangannya dan terdiam penuh duka. Beberapa rumpun bunga tampak layu terhimpit sampah plastik, sementara kicauan burung tak lagi seramai biasanya. Hatinya terasa perih melihat tempat yang ia cintai perlahan kehilangan pesonanya.",
+          "Meski bersedih, Putri Arunika tidak ingin larut dalam keputusasaan. Ia menarik napas dalam-dalam, mengusap tekad di dadanya, dan menyadari bahwa kepedulian harus diwujudkan menjadi tindakan. Baginya, mencintai kerajaan berarti berani memperbaikinya ketika keadaan sedang tidak baik-baik saja."
+        ],
+        speaker: "Putri Arunika",
+        speakerIcon: "💗",
+        dialogue: "“Aku tidak boleh hanya bersedih melihat taman dan sungai ini rusak. Kita harus bergerak dan mencari jalan keluar sebelum terlambat.”",
+        moral: null
+      },
+      {
+        page: 5,
+        chapter: "HALAMAN 5 • PANGERAN ELANG DATANG",
+        title: "Rencana Bersama Sang Pangeran Bijaksana",
+        sceneTag: "🛡️ Pelataran Balai Kerajaan",
+        theme: "transition",
+        characterTrait: "Kolaborasi, Kebijaksanaan & Disiplin",
+        narration: [
+          "Tak lama kemudian, Pangeran Elang menghampiri Putri Arunika di pelataran balai kerajaan dengan langkah mantap dan wajah penuh perhatian. Ia baru saja berkeliling meninjau kondisi jalur air dan mendengar keluhan beberapa warga mengenai lingkungan yang kurang nyaman.",
+          "Keduanya duduk berdiskusi dengan kepala dingin dan hati terbuka. Pangeran Elang menegaskan bahwa membersihkan sampah bukan sekadar tugas satu dua orang, melainkan ajakan untuk membangun kesadaran seluruh penduduk. Mereka pun sepakat menyusun misi penyelamatan lingkungan secara terencana dan mengajak masyarakat terlibat aktif."
+        ],
+        speaker: "Pangeran Elang",
+        speakerIcon: "💙",
+        dialogue: "“Aku siap mendampingi langkahmu, Arunika. Mari kita ajak seluruh warga berdiskusi dan bergerak bersama menjaga kerajaan ini.”",
+        moral: null
+      },
+      {
+        page: 6,
+        chapter: "HALAMAN 6 • PETUALANGAN MENYELAMATKAN SUNGAI",
+        title: "Menyelamatkan Aliran Sungai dengan Aman",
+        sceneTag: "🌊 Aksi Bersih di Tepi Sungai",
+        theme: "cleaning_river",
+        characterTrait: "Keberanian, Keselamatan & Kepedulian Ekosistem",
+        narration: [
+          "Petualangan pertama dimulai di tepi sungai utama yang dipenuhi sampah plastik dan ranting tersangkut. Pangeran Elang dan Putri Arunika mengajak para warga turun tangan dengan perlengkapan yang aman, seperti sarung tangan, karung, dan serokan kayu panjang.",
+          "Pangeran Elang mengingatkan semua orang agar bekerja hati-hati, tidak melompat ke arus deras, serta menjaga ikan dan tanaman air agar tidak terluka. Perlahan, kantong plastik dan botol bekas berhasil diangkat dari aliran air. Sungai pun mulai bisa bernapas lega kembali."
+        ],
+        speaker: "Pangeran Elang",
+        speakerIcon: "🌊",
+        dialogue: "“Gunakan alat pengait dengan hati-hati dan utamakan keselamatan ya, kawan-kawan. Kita bersihkan sungainya tanpa melukai makhluk di dalamnya!”",
+        moral: null
+      },
+      {
+        page: 7,
+        chapter: "HALAMAN 7 • GERAKAN PILAH SAMPAH",
+        title: "Belajar Memilah Sampah dengan Cerdas",
+        sceneTag: "♻️ Tempat Sampah Organik, Anorganik & Khusus",
+        theme: "sorting",
+        characterTrait: "Kecerdasan Lingkungan & Ketelitian",
+        narration: [
+          "Setelah sampah terkumpul, Putri Arunika mengajak warga mengenal cara memilah sampah agar tidak menumpuk sia-sia. Ia memperkenalkan tiga jenis wadah yang mudah dikenali: hijau untuk sampah organik seperti daun dan sisa makanan, biru untuk anorganik seperti plastik dan kaleng, serta merah untuk sampah khusus yang memerlukan penanganan aman.",
+          "Warga tampak antusias menyimak penjelasan yang jelas dan praktis tersebut. Dengan memilah sampah sejak awal, bahan organik dapat diolah menjadi kompos penyubur tanaman, sementara plastik dan logam dapat didaur ulang menjadi barang yang lebih bermanfaat."
+        ],
+        speaker: "Putri Arunika",
+        speakerIcon: "♻️",
+        dialogue: "“Hijau untuk organik, biru untuk anorganik, dan merah untuk sampah khusus. Memilah sampah itu mudah jika kita biasakan bersama!”",
+        moral: null
+      },
+      {
+        page: 8,
+        chapter: "HALAMAN 8 • GOTONG ROYONG DI TAMAN KERAJAAN",
+        title: "Semangat Gotong Royong Menghidupkan Taman",
+        sceneTag: "🌱 Gotong Royong & Kurangi Plastik Sekali Pakai",
+        theme: "community",
+        characterTrait: "Gotong Royong, Kerja Sama & Gaya Hidup Ramah Lingkungan",
+        narration: [
+          "Semangat kebersamaan menular ke seluruh penjuru taman kerajaan. Penduduk dari berbagai usia bekerja bahu-membahu menyapu jalan, menggemburkan tanah, merawat bunga, dan menanam bibit pohon baru dengan penuh keceriaan.",
+          "Putri Arunika dan Pangeran Elang juga mengajak warga beralih dari plastik sekali pakai ke tas kain dan botol minum yang dapat dipakai ulang. Tidak ada lagi rasa sungkan atau saling menyalahkan. Setiap tangan yang bekerja membawa harapan baru bahwa taman yang indah dapat tumbuh kembali berkat kerja sama."
+        ],
+        speaker: "Putri Arunika",
+        speakerIcon: "🌸",
+        dialogue: "“Luar biasa melihat kalian saling membantu! Membawa tas dan botol sendiri juga membuat taman kita makin bebas dari sampah plastik.”",
+        moral: null
+      },
+      {
+        page: 9,
+        chapter: "HALAMAN 9 • UJIAN KEPEDULIAN",
+        title: "Menasihati dengan Santun dan Menjadi Teladan",
+        sceneTag: "🤝 Ujian Kesabaran & Keteladanan",
+        theme: "lesson",
+        characterTrait: "Santun, Sabar & Konsistensi Teladan",
+        narration: [
+          "Perubahan kebiasaan tentu tidak selalu berjalan mulus. Di suatu sore, seorang warga terlihat kembali membuang bungkus makanan sembarangan di pinggir jalan karena terburu-buru. Beberapa orang sempat terkejut, tetapi Putri Arunika dan Pangeran Elang menanggapi dengan tenang dan ramah.",
+          "Pangeran Elang menjelaskan dengan sopan bahwa kebiasaan kecil itu bisa merusak usaha bersama dan mengganggu kesehatan lingkungan. Putri Arunika lalu memungut bungkus tersebut dan memasukkannya ke tempat sampah yang tepat. Lewat sikap santun dan teladan nyata, warga tersebut pun merasa sadar dan berjanji lebih berhati-hati."
+        ],
+        speaker: "Pangeran Elang",
+        speakerIcon: "🕊️",
+        dialogue: "“Maafkan kami menegur, sahabat. Satu bungkus yang jatuh bisa memicu kebiasaan yang sama—mari kita jaga bersama demi kenyamanan kita semua.”",
+        moral: null
+      },
+      {
+        page: 10,
+        chapter: "HALAMAN 10 • KERAJAAN KEMBALI BERSERI",
+        title: "Cahaya Keindahan Kembali Bersinar",
+        sceneTag: "🦋 Sungai Jernih & Taman Penuh Bunga",
+        theme: "restored",
+        characterTrait: "Ketekunan & Optimisme",
+        narration: [
+          "Hari berganti minggu, dan hasil dari ketekunan seluruh penduduk akhirnya tampak nyata. Air sungai kembali jernih berkilauan, memantulkan sinar matahari pagi sementara ikan-ikan kecil berenang lincah di bawah permukaannya.",
+          "Taman-taman bunga kembali bermekaran dengan warna merah muda, kuning keemasan, ungu, dan putih yang memanjakan mata. Udara terasa sejuk dan harum, sedangkan jalur pejalan kaki tampak rapi dan bersih. Penduduk kini terbiasa membuang sampah pada tempatnya tanpa perlu diperintah lagi."
+        ],
+        speaker: "Putri Arunika",
+        speakerIcon: "🦋",
+        dialogue: "“Lihatlah, Pangeran Elang! Sungai kita kembali jernih dan bunga-bunga bermekaran lagi. Ini adalah buah dari ketekunan kita bersama.”",
+        moral: null
+      },
+      {
+        page: 11,
+        chapter: "HALAMAN 11 • PESTA KEBERSIHAN KERAJAAN",
+        title: "Perayaan Kebersamaan dan Janji Menjaga Bumi",
+        sceneTag: "🎉 Pesta Kebersihan di Balai Istana",
+        theme: "celebration",
+        characterTrait: "Komitmen Bersama & Apresiasi",
+        narration: [
+          "Untuk merayakan keberhasilan memulihkan lingkungan, Baginda Raja menggelar Pesta Kebersihan Kerajaan yang meriah namun tetap ramah lingkungan. Hiasan daun segar dan rangkaian bunga menghiasi balai istana tanpa menggunakan plastik sekali pakai.",
+          "Baginda Raja memberikan penghargaan atas semangat gotong royong warga serta kepemimpinan Putri Arunika dan Pangeran Elang. Di tengah tepuk tangan gembira, keduanya mengajak seluruh hadirin mengucapkan janji bersama untuk merawat kebersihan setiap hari, bukan hanya saat perayaan berlangsung."
+        ],
+        speaker: "Pangeran Elang & Putri Arunika",
+        speakerIcon: "🌟",
+        dialogue: "“Mari kita ikrarkan bersama: menjaga kebersihan bukan sekadar acara sesaat, melainkan kebiasaan baik setiap hari di mana pun kita berada!”",
+        moral: null
+      },
+      {
+        page: 12,
+        chapter: "HALAMAN 12 • PENUTUP DAN PESAN MORAL",
+        title: "Tanggung Jawab Kita Semua",
+        sceneTag: "🌈 Taman Indah & Senyum Penuh Harapan",
+        theme: "paradise",
+        characterTrait: "Tanggung Jawab Kolektif & Harapan Masa Depan",
+        narration: [
+          "Di bawah langit cerah yang dihiasi pelangi tipis, Putri Arunika dan Pangeran Elang berdiri berdampingan di tengah taman Kerajaan Bunga yang rimbun dan berseri. Senyum hangat menghiasi wajah keduanya saat melihat warga hidup damai berdampingan dengan alam.",
+          "Kisah ini mengingatkan kita bahwa perubahan besar selalu bermula dari langkah kecil yang dilakukan dengan sadar dan konsisten. Mari jadikan kepedulian terhadap lingkungan sebagai bagian dari jati diri kita setiap hari."
+        ],
+        speaker: "Putri Arunika & Pangeran Elang",
+        speakerIcon: "💚",
+        dialogue: "“Terima kasih sudah berpetualang bersama kami. Sampai jumpa di aksi kebaikan berikutnya!”",
+        moral: "KEBERSIHAN LINGKUNGAN BUKAN HANYA TANGGUNG JAWAB RAJA, PUTRI, ATAU PETUGAS KEBERSIHAN, MELAINKAN TANGGUNG JAWAB KITA SEMUA."
+      }
+    ];
+
+    // =========================================================================
+    // GENERATOR ILUSTRASI 3D FAIRYTALE STORYBOOK SVG
+    // Konsisten karakter:
+    // - Putri Arunika: berwajah manis, rambut panjang berkilau, mata indah,
+    //   gaun kerajaan merah muda, mahkota berkilauan.
+    // - Pangeran Elang: tampan, gagah, ramah, rambut hitam rapi,
+    //   pakaian kerajaan biru dan emas.
+    // =========================================================================
+    function renderCharacterPrince(x, y, scale = 1, expression = "friendly", pose = "stand") {
+      // Ekspresi mulut & alis sesuai suasana
+      let mouthPath = `<path d="M-5,6 Q0,11 5,6" stroke="#7c2d12" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+      let browLeft = `<path d="M-11,-7 Q-6,-10 -2,-7" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+      let browRight = `<path d="M2,-7 Q6,-10 11,-7" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+
+      if (expression === "concerned") {
+        mouthPath = `<path d="M-4,8 Q0,5 4,8" stroke="#7c2d12" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+        browLeft = `<path d="M-11,-5 Q-6,-9 -2,-7" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+        browRight = `<path d="M2,-7 Q6,-9 11,-5" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+      } else if (expression === "determined") {
+        mouthPath = `<path d="M-5,7 L5,7" stroke="#7c2d12" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+        browLeft = `<path d="M-11,-9 L-2,-6" stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+        browRight = `<path d="M11,-9 L2,-6" stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+      }
+
+      const armAction = pose === "wave"
+        ? `<path d="M-18,22 Q-34,4 -28,-12" stroke="#1d4ed8" stroke-width="9" stroke-linecap="round" fill="none"/>
+           <circle cx="-28" cy="-14" r="5" fill="#fed7aa"/>`
+        : pose === "point"
+        ? `<path d="M18,22 Q34,12 42,4" stroke="#1d4ed8" stroke-width="9" stroke-linecap="round" fill="none"/>
+           <circle cx="44" cy="3" r="5" fill="#fed7aa"/>`
+        : `<path d="M-18,22 Q-26,38 -20,52" stroke="#1d4ed8" stroke-width="8.5" stroke-linecap="round" fill="none"/>
+           <path d="M18,22 Q26,38 20,52" stroke="#1d4ed8" stroke-width="8.5" stroke-linecap="round" fill="none"/>
+           <circle cx="-20" cy="54" r="4.8" fill="#fed7aa"/>
+           <circle cx="20" cy="54" r="4.8" fill="#fed7aa"/>`;
+
+      return `
+        <g transform="translate(${x}, ${y}) scale(${scale})">
+          <!-- Bayangan lembut di lantai -->
+          <ellipse cx="0" cy="96" rx="28" ry="7" fill="rgba(15,23,42,0.18)"/>
+
+          <!-- Kaki & Sepatu Kerajaan -->
+          <rect x="-12" y="64" width="10" height="28" rx="4" fill="#1e3a8a"/>
+          <rect x="2" y="64" width="10" height="28" rx="4" fill="#1e3a8a"/>
+          <path d="M-15,90 Q-7,86 0,92 L-15,95 Z" fill="#451a03"/>
+          <path d="M0,92 Q7,86 15,90 L15,95 L0,95 Z" fill="#451a03"/>
+
+          <!-- Lengan -->
+          ${armAction}
+
+          <!-- Tunik / Pakaian Kerajaan Biru & Emas -->
+          <defs>
+            <linearGradient id="princeTunicGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3b82f6"/>
+              <stop offset="55%" stop-color="#1d4ed8"/>
+              <stop offset="100%" stop-color="#1e3a8a"/>
+            </linearGradient>
+            <linearGradient id="goldTrimGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fde047"/>
+              <stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+          </defs>
+          <path d="M-19,18 Q0,12 19,18 L23,66 L-23,66 Z" fill="url(#princeTunicGrad)"/>
+          <!-- Kerah & Aksen Emas -->
+          <path d="M-14,16 L0,27 L14,16" stroke="url(#goldTrimGrad)" stroke-width="4" fill="none" stroke-linejoin="round"/>
+          <rect x="-22" y="45" width="44" height="7" rx="3" fill="url(#goldTrimGrad)"/>
+          <rect x="-5" y="44" width="10" height="9" rx="2" fill="#fef08a" stroke="#b45309" stroke-width="1.2"/>
+          <!-- Selempang Emas -->
+          <path d="M-14,18 L12,46" stroke="url(#goldTrimGrad)" stroke-width="4.5" stroke-linecap="round"/>
+
+          <!-- Kepala Tampan & Ramah -->
+          <circle cx="0" cy="0" r="17.5" fill="#fed7aa"/>
+          <!-- Kemerahan pipi halus -->
+          <ellipse cx="-10" cy="4" rx="3.5" ry="2" fill="#fda4af" opacity="0.5"/>
+          <ellipse cx="10" cy="4" rx="3.5" ry="2" fill="#fda4af" opacity="0.5"/>
+
+          <!-- Alis & Mata -->
+          ${browLeft}
+          ${browRight}
+          <circle cx="-6.5" cy="0.5" r="3.2" fill="#0f172a"/>
+          <circle cx="6.5" cy="0.5" r="3.2" fill="#0f172a"/>
+          <circle cx="-5.5" cy="-0.6" r="1.2" fill="#ffffff"/>
+          <circle cx="7.5" cy="-0.6" r="1.2" fill="#ffffff"/>
+
+          <!-- Hidung & Mulut -->
+          <path d="M0,1 L-1.5,4.5 L1.5,4.5" stroke="#c26d4a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          ${mouthPath}
+
+          <!-- Rambut Hitam Rapi Berkilau -->
+          <path d="M-18,-2 Q-19,-22 0,-22 Q19,-22 18,-2 Q15,-12 7,-13 Q0,-16 -8,-12 Q-14,-11 -18,-2 Z" fill="#0f172a"/>
+          <path d="M-10,-16 Q-2,-19 6,-15" stroke="#475569" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.7"/>
+
+          <!-- Mahkota Kecil Pangeran -->
+          <path d="M-11,-18 L-13,-28 L-5,-23 L0,-31 L5,-23 L13,-28 L11,-18 Z" fill="url(#goldTrimGrad)" stroke="#b45309" stroke-width="1"/>
+          <circle cx="0" cy="-22" r="2.2" fill="#38bdf8"/>
+        </g>
+      `;
+    }
+
+    function renderCharacterPrincess(x, y, scale = 1, expression = "sweet", pose = "stand") {
+      let mouthPath = `<path d="M-4.5,6 Q0,11 4.5,6" stroke="#be185d" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+      let eyeExtras = `<circle cx="-5.5" cy="-0.7" r="1.3" fill="#ffffff"/>
+                       <circle cx="7.5" cy="-0.7" r="1.3" fill="#ffffff"/>`;
+
+      if (expression === "sad") {
+        mouthPath = `<path d="M-4.5,8.5 Q0,4.5 4.5,8.5" stroke="#be185d" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+        eyeExtras += `<path d="M-8.5,4.5 Q-8,8 -7.2,9.5" stroke="#38bdf8" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+      } else if (expression === "joy") {
+        mouthPath = `<path d="M-6,5.5 Q0,13 6,5.5 Z" fill="#fb7185" stroke="#be185d" stroke-width="1.6"/>`;
+      }
+
+      const armAction = pose === "wave"
+        ? `<path d="M15,20 Q32,4 28,-12" stroke="#fbcfe8" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+           <circle cx="28" cy="-14" r="4.5" fill="#fde68a"/>`
+        : pose === "heart"
+        ? `<path d="M-15,20 Q-12,32 -2,32" stroke="#fbcfe8" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+           <path d="M15,20 Q12,32 2,32" stroke="#fbcfe8" stroke-width="7.5" stroke-linecap="round" fill="none"/>`
+        : `<path d="M-15,20 Q-22,35 -16,48" stroke="#fbcfe8" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+           <path d="M15,20 Q22,35 16,48" stroke="#fbcfe8" stroke-width="7.5" stroke-linecap="round" fill="none"/>`;
+
+      return `
+        <g transform="translate(${x}, ${y}) scale(${scale})">
+          <ellipse cx="0" cy="96" rx="34" ry="7" fill="rgba(15,23,42,0.16)"/>
+
+          <defs>
+            <linearGradient id="princessHairGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#78350f"/>
+              <stop offset="60%" stop-color="#92400e"/>
+              <stop offset="100%" stop-color="#b45309"/>
+            </linearGradient>
+            <linearGradient id="princessGownGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f9a8d4"/>
+              <stop offset="45%" stop-color="#ec4899"/>
+              <stop offset="100%" stop-color="#db2777"/>
+            </linearGradient>
+            <linearGradient id="crownGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="50%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Rambut Panjang Berkilau di Belakang -->
+          <path d="M-18,-5 Q-26,32 -21,68 Q-12,73 -6,65 L6,65 Q12,73 21,68 Q26,32 18,-5 Z" fill="url(#princessHairGrad)"/>
+          <!-- Kilau Rambut -->
+          <path d="M-14,12 Q-16,36 -13,58" stroke="#fcd34d" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.55"/>
+          <path d="M14,12 Q16,36 13,58" stroke="#fcd34d" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.55"/>
+
+          <!-- Sepatu Mungil -->
+          <ellipse cx="-8" cy="92" rx="6" ry="3.5" fill="#f472b6"/>
+          <ellipse cx="8" cy="92" rx="6" ry="3.5" fill="#f472b6"/>
+
+          <!-- Gaun Kerajaan Merah Muda Mengembang -->
+          <path d="M-13,18 L13,18 L34,91 Q0,96 -34,91 Z" fill="url(#princessGownGrad)"/>
+          <!-- Lipatan & Aksen Emas pada Gaun -->
+          <path d="M-12,18 Q0,24 12,18" stroke="#fde047" stroke-width="3" fill="none"/>
+          <path d="M-32,86 Q0,91 32,86" stroke="#fde047" stroke-width="3" fill="none"/>
+          <path d="M-6,22 L-14,89 M6,22 L14,89" stroke="#fbcfe8" stroke-width="1.8" opacity="0.65"/>
+
+          <!-- Lengan -->
+          ${armAction}
+
+          <!-- Wajah Manis -->
+          <circle cx="0" cy="0" r="16.5" fill="#fde68a"/>
+          <!-- Pipi Merah Muda -->
+          <ellipse cx="-9.5" cy="4" rx="3.8" ry="2.2" fill="#fb7185" opacity="0.45"/>
+          <ellipse cx="9.5" cy="4" rx="3.8" ry="2.2" fill="#fb7185" opacity="0.45"/>
+
+          <!-- Mata Indah -->
+          <path d="M-10.5,-3.5 Q-6.5,-6.5 -2.5,-3.5" stroke="#78350f" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path d="M2.5,-3.5 Q6.5,-6.5 10.5,-3.5" stroke="#78350f" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <circle cx="-6.5" cy="0.5" r="3.4" fill="#312e81"/>
+          <circle cx="6.5" cy="0.5" r="3.4" fill="#312e81"/>
+          ${eyeExtras}
+
+          <!-- Hidung & Mulut -->
+          <path d="M0,1.2 L-1.2,4.2 L1.2,4.2" stroke="#d97706" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          ${mouthPath}
+
+          <!-- Poni Rambut -->
+          <path d="M-17,-2 Q-16,-19 0,-19 Q16,-19 17,-2 Q11,-11 3,-9 Q0,-13 -4,-9 Q-11,-11 -17,-2 Z" fill="url(#princessHairGrad)"/>
+
+          <!-- Mahkota Berkilauan -->
+          <path d="M-12,-17 L-15,-29 L-6,-23 L0,-33 L6,-23 L15,-29 L12,-17 Z" fill="url(#crownGrad)" stroke="#b45309" stroke-width="1.1"/>
+          <circle cx="0" cy="-23" r="2.5" fill="#f43f5e"/>
+          <circle cx="-9" cy="-21" r="1.8" fill="#38bdf8"/>
+          <circle cx="9" cy="-21" r="1.8" fill="#38bdf8"/>
+        </g>
+      `;
+    }
+
+    function renderFlowerCluster(x, y, color = "#f472b6", scale = 1) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${scale})">
+          <line x1="0" y1="0" x2="0" y2="16" stroke="#15803d" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="-5" cy="10" rx="5" ry="2.5" transform="rotate(-25 -5 10)" fill="#22c55e"/>
+          <ellipse cx="5" cy="10" rx="5" ry="2.5" transform="rotate(25 5 10)" fill="#22c55e"/>
+          <circle cx="0" cy="-6" r="5" fill="${color}"/>
+          <circle cx="5.5" cy="-1.5" r="5" fill="${color}"/>
+          <circle cx="3.5" cy="4.5" r="5" fill="${color}"/>
+          <circle cx="-3.5" cy="4.5" r="5" fill="${color}"/>
+          <circle cx="-5.5" cy="-1.5" r="5" fill="${color}"/>
+          <circle cx="0" cy="0" r="4" fill="#facc15"/>
+        </g>
+      `;
+    }
+
+    function renderTrashItems(x, y) {
+      return `
+        <g transform="translate(${x}, ${y})">
+          <!-- Kantong plastik kusut -->
+          <path d="M-24,6 Q-18,-8 -10,4 Q-4,-5 2,6 Q-6,14 -16,12 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2" opacity="0.92"/>
+          <!-- Botol plastik -->
+          <rect x="8" y="-2" width="10" height="16" rx="3" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2"/>
+          <rect x="10.5" y="-6" width="5" height="4" rx="1" fill="#ef4444"/>
+          <!-- Bungkus makanan -->
+          <polygon points="24,10 34,2 40,8 30,16" fill="#fde68a" stroke="#d97706" stroke-width="1.2"/>
+        </g>
+      `;
+    }
+
+    function renderBins(x, y) {
+      return `
+        <g transform="translate(${x}, ${y})">
+          <!-- Organik (Hijau) -->
+          <g transform="translate(-68, 0)">
+            <rect x="-16" y="-22" width="32" height="42" rx="6" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/>
+            <rect x="-19" y="-27" width="38" height="6" rx="3" fill="#16a34a"/>
+            <path d="M0,-12 Q6,-12 6,-6 Q0,-6 0,-12 Z" fill="#dcfce7"/>
+            <text x="0" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">ORGANIK</text>
+          </g>
+          <!-- Anorganik (Biru) -->
+          <g transform="translate(0, 0)">
+            <rect x="-16" y="-22" width="32" height="42" rx="6" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+            <rect x="-19" y="-27" width="38" height="6" rx="3" fill="#2563eb"/>
+            <circle cx="0" cy="-2" r="7" fill="none" stroke="#dbeafe" stroke-width="2" stroke-dasharray="4 2"/>
+            <text x="0" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">ANORGANIK</text>
+          </g>
+          <!-- Khusus (Merah) -->
+          <g transform="translate(68, 0)">
+            <rect x="-16" y="-22" width="32" height="42" rx="6" fill="#ef4444" stroke="#b91c1c" stroke-width="1.5"/>
+            <rect x="-19" y="-27" width="38" height="6" rx="3" fill="#dc2626"/>
+            <polygon points="0,-10 7,3 -7,3" fill="#fef2f2"/>
+            <text x="0" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#7f1d1d">KHUSUS</text>
+          </g>
+        </g>
+      `;
+    }
+
+    function generateIllustrationSVG(pageNum) {
+      const isPolluted = pageNum === 3 || pageNum === 4;
+      const isRiver = pageNum === 6;
+      const isSorting = pageNum === 7;
+      const isParty = pageNum === 11;
+
+      const skyTop = isPolluted ? "#cbd5e1" : "#7dd3fc";
+      const skyBottom = isPolluted ? "#e2e8f0" : "#fef9c3";
+      const hillBack = isPolluted ? "#94a3b8" : "#6ee7b7";
+      const hillFront = isPolluted ? "#64748b" : "#34d399";
+      const riverColor = isPolluted ? "#78716c" : "#38bdf8";
+
+      let princeExpr = "friendly";
+      let princessExpr = "sweet";
+      let princePose = "stand";
+      let princessPose = "stand";
+
+      if (pageNum === 1) {
+        princePose = "wave";
+        princessPose = "wave";
+        princessExpr = "joy";
+      } else if (pageNum === 3) {
+        princeExpr = "concerned";
+        princessExpr = "concerned";
+        princePose = "point";
+      } else if (pageNum === 4) {
+        princessExpr = "sad";
+        princessPose = "heart";
+        princeExpr = "concerned";
+      } else if (pageNum === 5 || pageNum === 6) {
+        princeExpr = "determined";
+        princePose = "point";
+      } else if (pageNum === 8 || pageNum === 10 || pageNum === 11 || pageNum === 12) {
+        princessExpr = "joy";
+        princePose = pageNum === 12 ? "wave" : "stand";
+        princessPose = pageNum === 12 ? "wave" : "stand";
+      } else if (pageNum === 9) {
+        princeExpr = "friendly";
+        princessPose = "heart";
+      }
+
+      return `
+        <svg viewBox="0 0 640 420" class="w-full h-full max-h-[380px] sm:max-h-[420px] rounded-2xl shadow-inner" role="img" aria-label="Ilustrasi halaman ${pageNum} cerita Putri Arunika dan Pangeran Elang">
+          <defs>
+            <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${skyTop}"/>
+              <stop offset="100%" stop-color="${skyBottom}"/>
+            </linearGradient>
+            <linearGradient id="castleWall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fff1f2"/>
+              <stop offset="100%" stop-color="#ffe4e6"/>
+            </linearGradient>
+            <linearGradient id="castleRoof" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f472b6"/>
+              <stop offset="100%" stop-color="#9333ea"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Langit -->
+          <rect width="640" height="420" fill="url(#bgSky)"/>
+
+          <!-- Matahari / Awan -->
+          ${!isPolluted ? `
+            <circle cx="535" cy="72" r="34" fill="#fde047" opacity="0.9"/>
+            <circle cx="535" cy="72" r="44" fill="#fef08a" opacity="0.35" class="animate-sparkle"/>
+          ` : `
+            <circle cx="530" cy="75" r="28" fill="#94a3b8" opacity="0.5"/>
+          `}
+
+          <!-- Awan lembut -->
+          <g fill="#ffffff" opacity="${isPolluted ? '0.55' : '0.88'}" class="animate-float">
+            <circle cx="115" cy="75" r="20"/>
+            <circle cx="136" cy="70" r="24"/>
+            <circle cx="158" cy="76" r="18"/>
+          </g>
+
+          <!-- Pelangi tipis pada halaman penutup -->
+          ${pageNum === 12 ? `
+            <path d="M70,260 Q240,80 430,260" fill="none" stroke="#f472b6" stroke-width="6" opacity="0.5"/>
+            <path d="M78,266 Q240,92 422,266" fill="none" stroke="#facc15" stroke-width="6" opacity="0.5"/>
+            <path d="M86,272 Q240,104 414,272" fill="none" stroke="#34d399" stroke-width="6" opacity="0.5"/>
+          ` : ''}
+
+          <!-- Perbukitan Latar -->
+          <path d="M0,235 Q160,165 340,225 T640,205 L640,420 L0,420 Z" fill="${hillBack}"/>
+
+          <!-- Istana Kerajaan Bunga di Kejauhan -->
+          <g transform="translate(320, 145) scale(0.78)" opacity="${isPolluted ? '0.78' : '1'}">
+            <rect x="-55" y="15" width="110" height="75" rx="6" fill="url(#castleWall)" stroke="#fbcfe8" stroke-width="2"/>
+            <!-- Menara Kiri -->
+            <rect x="-78" y="-10" width="28" height="100" rx="4" fill="url(#castleWall)"/>
+            <polygon points="-82,-10 -64,-45 -46,-10" fill="url(#castleRoof)"/>
+            <!-- Menara Kanan -->
+            <rect x="50" y="-10" width="28" height="100" rx="4" fill="url(#castleWall)"/>
+            <polygon points="46,-10 64,-45 82,-10" fill="url(#castleRoof)"/>
+            <!-- Kubah Tengah -->
+            <path d="M-24,15 Q0,-35 24,15 Z" fill="url(#castleRoof)"/>
+            <!-- Pintu Gerbang -->
+            <path d="M-16,90 L-16,58 Q0,44 16,58 L16,90 Z" fill="#be185d"/>
+            <!-- Bendera Emas -->
+            <line x1="0" y1="-35" x2="0" y2="-56" stroke="#f59e0b" stroke-width="2.5"/>
+            <polygon points="0,-56 18,-50 0,-44" fill="#facc15"/>
+          </g>
+
+          <!-- Tanah Depan -->
+          <path d="M0,275 Q190,245 380,285 T640,265 L640,420 L0,420 Z" fill="${hillFront}"/>
+
+          <!-- Aliran Sungai (lebih menonjol saat halaman sungai atau pemulihan) -->
+          <path d="${isRiver ? 'M0,330 Q180,305 340,348 T640,335 L640,420 L0,420 Z' : 'M380,270 Q440,315 510,350 T640,385 L640,420 L460,420 Q415,355 380,270 Z'}" fill="${riverColor}" opacity="0.88"/>
+          ${!isPolluted ? `
+            <path d="M495,355 Q530,365 565,360" stroke="#e0f2fe" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.8"/>
+            <path d="M525,380 Q565,392 605,384" stroke="#e0f2fe" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.8"/>
+          ` : ''}
+
+          <!-- Pohon Rimbun -->
+          <g transform="translate(75, 225)">
+            <rect x="-7" y="15" width="14" height="45" rx="4" fill="#78350f"/>
+            <circle cx="0" cy="0" r="32" fill="${isPolluted ? '#64748b' : '#16a34a'}"/>
+            <circle cx="-20" cy="8" r="22" fill="${isPolluted ? '#475569' : '#22c55e'}"/>
+            <circle cx="20" cy="8" r="22" fill="${isPolluted ? '#475569' : '#22c55e'}"/>
+          </g>
+
+          <!-- Bunga-bunga Taman -->
+          ${!isPolluted ? `
+            ${renderFlowerCluster(120, 345, "#f472b6", 1.05)}
+            ${renderFlowerCluster(155, 362, "#facc15", 0.9)}
+            ${renderFlowerCluster(465, 325, "#c084fc", 1.0)}
+            ${renderFlowerCluster(500, 342, "#fb7185", 0.95)}
+          ` : `
+            ${renderFlowerCluster(130, 355, "#cbd5e1", 0.85)}
+          `}
+
+          <!-- Sampah pada halaman masalah & ujian -->
+          ${isPolluted || pageNum === 9 ? renderTrashItems(455, 360) : ''}
+
+          <!-- Tempat Sampah Pilah pada Halaman 7 -->
+          ${isSorting ? renderBins(320, 342) : ''}
+
+          <!-- Dekorasi Pesta Ramah Lingkungan pada Halaman 11 -->
+          ${isParty ? `
+            <path d="M180,125 Q320,175 460,125" stroke="#f59e0b" stroke-width="3" fill="none"/>
+            <polygon points="220,138 232,155 212,158" fill="#f472b6"/>
+            <polygon points="270,152 282,169 262,172" fill="#34d399"/>
+            <polygon points="320,158 332,175 312,178" fill="#38bdf8"/>
+            <polygon points="370,152 382,169 362,172" fill="#facc15"/>
+            <polygon points="420,138 432,155 412,158" fill="#c084fc"/>
+          ` : ''}
+
+          <!-- Tokoh Utama: Putri Arunika & Pangeran Elang -->
+          ${renderCharacterPrincess(isSorting ? 210 : 255, 275, 1.08, princessExpr, princessPose)}
+          ${renderCharacterPrince(isSorting ? 430 : 375, 272, 1.1, princeExpr, princePose)}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // LOGIKA STATE & RENDERING APLIKASI
+    // =========================================================================
+    let currentPageIndex = 0;
+
+    const storyCard = document.getElementById("storyCard");
+    const pageBadge = document.getElementById("pageBadge");
+    const pageNumberPill = document.getElementById("pageNumberPill");
+    const progressBar = document.getElementById("progressBar");
+    const sceneTag = document.getElementById("sceneTag");
+    const illustrationContainer = document.getElementById("illustrationContainer");
+    const chapterSubtitle = document.getElementById("chapterSubtitle");
+    const storyTitle = document.getElementById("storyTitle");
+    const storyNarration = document.getElementById("storyNarration");
+    const dialogueSpeakerIcon = document.getElementById("dialogueSpeakerIcon");
+    const dialogueSpeaker = document.getElementById("dialogueSpeaker");
+    const dialogueText = document.getElementById("dialogueText");
+    const moralBox = document.getElementById("moralBox");
+    const moralText = document.getElementById("moralText");
+    const characterTrait = document.getElementById("characterTrait");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const nextBtnLabel = document.getElementById("nextBtnLabel");
+    const dotIndicators = document.getElementById("dotIndicators");
+    const tocModal = document.getElementById("tocModal");
+    const tocBtn = document.getElementById("tocBtn");
+    const closeTocBtn = document.getElementById("closeTocBtn");
+    const tocList = document.getElementById("tocList");
+
+    function renderDots() {
+      dotIndicators.innerHTML = "";
+      STORY_PAGES.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.title = `Halaman ${item.page}: ${item.title}`;
+        btn.setAttribute("aria-label", `Pergi ke halaman ${item.page}`);
+        const isActive = idx === currentPageIndex;
+        btn.className = isActive
+          ? "w-6 h-2.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 transition-all duration-300"
+          : "w-2.5 h-2.5 rounded-full bg-slate-300 hover:bg-pink-300 transition-all duration-300";
+        btn.addEventListener("click", () => goToPage(idx));
+        dotIndicators.appendChild(btn);
+      });
+    }
+
+    function renderTOC() {
+      tocList.innerHTML = "";
+      STORY_PAGES.forEach((item, idx) => {
+        const active = idx === currentPageIndex;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `text-left p-3.5 rounded-2xl border transition flex items-start gap-3 ${
+          active
+            ? "bg-pink-50 border-pink-300 ring-2 ring-pink-200"
+            : "bg-slate-50/70 hover:bg-white border-slate-200/80 hover:border-pink-200"
+        }`;
+        card.innerHTML = `
+          <span class="w-8 h-8 rounded-xl ${
+            active ? "bg-pink-500 text-white" : "bg-white text-slate-700 border border-slate-200"
+          } font-display font-bold text-xs flex items-center justify-center shrink-0">
+            ${item.page}
+          </span>
+          <div class="min-w-0">
+            <p class="text-[11px] font-semibold text-pink-600 uppercase tracking-wide">${item.sceneTag}</p>
+            <p class="font-display font-semibold text-sm text-slate-900 line-clamp-2">${item.title}</p>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          goToPage(idx);
+          closeTOC();
+        });
+        tocList.appendChild(card);
+      });
+    }
+
+    function renderPage(index) {
+      const data = STORY_PAGES[index];
+      if (!data) return;
+
+      // Reset animasi masuk halaman
+      storyCard.classList.remove("page-animate");
+      void storyCard.offsetWidth;
+      storyCard.classList.add("page-animate");
+
+      const total = STORY_PAGES.length;
+      pageBadge.textContent = `Halaman ${data.page} / ${total}`;
+      pageNumberPill.textContent = `HALAMAN ${String(data.page).padStart(2, "0")}`;
+      progressBar.style.width = `${((data.page) / total) * 100}%`;
+
+      sceneTag.textContent = data.sceneTag;
+      chapterSubtitle.textContent = data.chapter;
+      storyTitle.textContent = data.title;
+
+      // Render paragraf narasi
+      storyNarration.innerHTML = data.narration
+        .map(p => `<p>${p}</p>`)
+        .join("");
+
+      // Render dialog
+      dialogueSpeakerIcon.textContent = data.speakerIcon;
+      dialogueSpeaker.textContent = data.speaker;
+      dialogueText.textContent = data.dialogue;
+
+      // Render pesan moral bila ada
+      if (data.moral) {
+        moralText.textContent = data.moral;
+        moralBox.classList.remove("hidden");
+      } else {
+        moralBox.classList.add("hidden");
+      }
+
+      characterTrait.innerHTML = `<span class="text-amber-500">★</span> Nilai Karakter: ${data.characterTrait}`;
+
+      // Render ilustrasi SVG
+      illustrationContainer.innerHTML = generateIllustrationSVG(data.page);
+
+      // Update tombol navigasi
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === total - 1;
+      nextBtnLabel.textContent = index === total - 2 ? "Halaman Terakhir" : index === total - 1 ? "Selesai Membaca" : "Halaman Berikutnya";
+
+      renderDots();
+      renderTOC();
+    }
+
+    function goToPage(index) {
+      if (index < 0 || index >= STORY_PAGES.length) return;
+      currentPageIndex = index;
+      renderPage(currentPageIndex);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openTOC() {
+      tocModal.classList.remove("hidden");
+      tocModal.classList.add("flex");
+    }
+
+    function closeTOC() {
+      tocModal.classList.add("hidden");
+      tocModal.classList.remove("flex");
+    }
+
+    // Event Listeners Tombol Navigasi
+    prevBtn.addEventListener("click", () => goToPage(currentPageIndex - 1));
+    nextBtn.addEventListener("click", () => goToPage(currentPageIndex + 1));
+    tocBtn.addEventListener("click", openTOC);
+    closeTocBtn.addEventListener("click", closeTOC);
+
+    tocModal.addEventListener("click", (e) => {
+      if (e.target === tocModal) closeTOC();
+    });
+
+    // Navigasi Keyboard (Panah Kiri / Kanan & Escape)
+    document.addEventListener("keydown", (e) => {
+      if (!tocModal.classList.contains("hidden")) {
+        if (e.key === "Escape") closeTOC();
+        return;
+      }
+      if (e.key === "ArrowRight") goToPage(currentPageIndex + 1);
+      if (e.key === "ArrowLeft") goToPage(currentPageIndex - 1);
+    });
+
+    // Dukungan Gestur Geser (Swipe) pada Layar Sentuh
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const bookStage = document.getElementById("bookStage");
+
+    bookStage.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    bookStage.addEventListener("touchend", (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const deltaX = touchEndX - touchStartX;
+      if (Math.abs(deltaX) > 55) {
+        if (deltaX < 0) goToPage(currentPageIndex + 1);
+        else goToPage(currentPageIndex - 1);
+      }
+    }, { passive: true });
+
+    // Inisialisasi Halaman Pertama
+    renderPage(0);
+  </script>
+</body>
+</html>
